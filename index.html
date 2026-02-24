@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEWNAL – AIOS Phone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --color-bg: #050507;
+      --color-surface: #0e0e12;
+      --color-card: #141418;
+      --color-border: #1e1e24;
+      --color-text: #f0f0f5;
+      --color-muted: #8a8a9a;
+      --color-accent: #4f7df9;
+      --color-accent-glow: rgba(79, 125, 249, 0.15);
+      --color-red: #f94f6a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NAV - Simple Logo Only */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: center;
+      backdrop-filter: blur(20px);
+      background: rgba(5, 5, 7, 0.7);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* SECTIONS */
+    section {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 8rem 2rem;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--color-accent);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-subtitle {
+      font-size: 1.125rem;
+      color: var(--color-muted);
+      max-width: 600px;
+      line-height: 1.8;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-top: 6rem;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(79,125,249,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 1; }
+
+    .hero .section-title {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      max-width: 900px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .hero-tagline {
+      font-size: 1.1rem;
+      color: var(--color-muted);
+      margin-bottom: 1.5rem;
+      font-weight: 400;
+    }
+
+    .hero-tagline em {
+      color: var(--color-text);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    /* PHONE MOCKUP */
+    .phone-mockup-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-top: 4rem;
+    }
+
+    .phone-mockup {
+      width: 280px;
+      height: 580px;
+      background: linear-gradient(145deg, #1a1a22, #0e0e14);
+      border-radius: 48px;
+      border: 2px solid var(--color-border);
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 4px #0a0a0e,
+        0 30px 80px rgba(0,0,0,0.6),
+        0 0 60px rgba(79,125,249,0.08);
+    }
+
+    .phone-notch {
+      width: 100px;
+      height: 30px;
+      background: #050507;
+      border-radius: 0 0 20px 20px;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+
+    .phone-screen {
+      position: absolute;
+      inset: 8px;
+      border-radius: 40px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #0c0c14, #12121c);
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .phone-screen-logo {
+      font-weight: 800;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .phone-screen-sub {
+      font-size: 0.75rem;
+      color: var(--color-muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .phone-glow {
+      position: absolute;
+      bottom: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 150px;
+      background: radial-gradient(ellipse, rgba(79,125,249,0.3), transparent 70%);
+      filter: blur(25px);
+    }
+
+    /* PROBLEM */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+
+    .problem-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .problem-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      color: var(--color-muted);
+      font-size: 1rem;
+    }
+
+    .problem-list li .icon {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(249, 79, 106, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-red);
+      font-size: 0.9rem;
+    }
+
+    .quote-block {
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: 24px;
+      padding: 3rem;
+      position: relative;
+    }
+
+    .quote-block p {
+      font-size: 1.4rem;
+      font-weight: 500;
+      line-height: 1.6;
+      font-style: italic;
+      color: var(--color-muted);
+    }
+
+    .quote-block p em {
+      color: var(--color-text);
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    /* MY AI */
+    .my-ai-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+
+    .data-principles {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      margin-top: 2rem;
+    }
+
+    .data-principles li {
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+    }
+
+    .data-principles .check {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(79, 125, 249, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-accent);
+      font-size: 0.9rem;
+    }
+
+    .data-principles li span {
+      font-size: 1.05rem;
+      color: var(--color-muted);
+      line-height: 1.6;
+    }
+
+    /* SUGGESTIONS */
+    .suggestion-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 4rem;
+    }
+
+    .suggestion-card {
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .suggestion-card:hover {
+      border-color: var(--color-accent);
+      transform: translateY(-5px);
+    }
+
+    .suggestion-card .emoji {
+      font-size: 2rem;
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+
+    .suggestion-card h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .suggestion-card p {
+      color: var(--color-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .decision-note {
+      margin-top: 4rem;
+      background: linear-gradient(135deg, rgba(79,125,249,0.08), rgba(249,79,106,0.06));
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      text-align: center;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .decision-note p {
+      color: var(--color-muted);
+      font-size: 1.1rem;
+    }
+
+    .decision-note strong {
+      color: var(--color-text);
+      font-weight: 700;
+    }
+
+    /* REVERSE LOGIN */
+    .reverse-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .step-list li {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .step-number {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--color-accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .step-list h4 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-list p {
+      font-size: 1rem;
+      color: var(--color-muted);
+      line-height: 1.7;
+    }
+
+    /* COMPATIBILITY */
+    .compat-banner {
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: 32px;
+      padding: 5rem 3rem;
+      text-align: center;
+    }
+
+    .compat-badges {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 1rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    /* ONBOARDING */
+    .onboarding-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+
+    .onboard-step {
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: 24px;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .onboard-step .step-num {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--color-accent-glow);
+      color: var(--color-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+      margin: 0 auto 1.5rem;
+    }
+
+    .onboard-step h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .onboard-step p {
+      color: var(--color-muted);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    /* TIMELINE */
+    .timeline-items {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 3rem;
+      margin-top: 4rem;
+      flex-wrap: wrap;
+    }
+
+    .timeline-item {
+      text-align: center;
+    }
+
+    .timeline-year {
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--color-muted);
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .timeline-item.active .timeline-year {
+      color: var(--color-accent);
+    }
+
+    .timeline-label {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--color-muted);
+      margin-top: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .timeline-divider {
+      font-size: 2rem;
+      color: var(--color-border);
+      font-weight: 300;
+    }
+
+    /* COMING SOON */
+    .coming-soon-card {
+      background: linear-gradient(135deg, rgba(79,125,249,0.08), rgba(249,79,106,0.08));
+      border: 1px solid var(--color-border);
+      border-radius: 24px;
+      padding: 4rem 3rem;
+      margin-top: 3rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .coming-tag {
+      display: inline-block;
+      background: rgba(249, 79, 106, 0.15);
+      color: var(--color-red);
+      padding: 0.5rem 1.25rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 2rem;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--color-border);
+      padding: 5rem 2rem;
+      text-align: center;
+      color: var(--color-muted);
+    }
+
+    footer .logo {
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    /* DIVIDER */
+    .section-divider {
+      max-width: 1000px;
+      margin: 0 auto;
+      border: none;
+      border-top: 1px solid var(--color-border);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 850px) {
+      section { padding: 6rem 1.5rem; }
+      .problem-grid, .my-ai-grid, .reverse-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .hero .section-title { font-size: 3rem; }
+      .timeline-divider { display: none; }
+      .timeline-items { flex-direction: column; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">NEWNAL</div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-tagline">Not a phone with AI. <em>A phone centered on AI.</em></p>
+      <h1 class="section-title">The AIOS Phone<br>Built Around You</h1>
+      <p class="section-subtitle" style="margin: 0 auto;">
+        We didn't build another smartphone. We created a new operating system for the AI era — and the perfect device to experience it.
+      </p>
+      
+      <div class="phone-mockup-wrapper">
+        <div class="phone-mockup">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="phone-screen-logo">NEWNAL</div>
+            <div class="phone-screen-sub">AIOS Phone</div>
+            <div class="phone-glow"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- PROBLEM -->
+  <section>
+    <span class="section-label">01. The Problem</span>
+    <h2 class="section-title">AI is smart.<br>So why is it still frustrating?</h2>
+    <div class="problem-grid">
+      <div>
+        <p class="section-subtitle" style="margin-bottom:2.5rem;">
+          Today's AI learned about the world — but it never learned about <strong style="color:var(--color-text)">you</strong>.
+        </p>
+        <ul class="problem-list">
+          <li>
+            <span>You have to explain yourself every single time</span>
+          </li>
+          <li>
+            <span>You have to type out everything manually</span>
+          </li>
+          <li>
+            <span>You have to re-introduce who you are, again and again</span>
+          </li>
+        </ul>
+      </div>
+      <div class="quote-block">
+        <p>"Not <em>how to make AI smarter</em> — but <em>how to make AI that truly understands me.</em>"</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- MY AI -->
+  <section>
+    <span class="section-label">02. My AI</span>
+    <h2 class="section-title">AI that's made from <em style="font-style:normal;color:var(--color-accent)">you</em></h2>
+    <div style="margin-top: 3rem;">
+      <p class="section-subtitle" style="max-width: 800px; margin-bottom: 2rem;">
+        Right now, your data is scattered across Google, Meta, shopping apps, and delivery services. You can't even use your own data. Newnal is designed differently.
+      </p>
+        <ul class="data-principles" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+          <li>
+            <span><strong>Your data, your control.</strong> No one accesses it without your permission.</span>
+          </li>
+          <li>
+            <span><strong>Full transparency.</strong> See what data was used, when, and how.</span>
+          </li>
+          <li>
+            <span><strong>Your personal AI.</strong> Built from your data to serve only you.</span>
+          </li>
+        </ul>
+    </div>
+    <p style="margin-top:4rem;text-align:center;color:var(--color-muted);font-size:1.25rem;">
+      You're no longer just a <em style="font-style:normal;color:var(--color-text)">user</em> of AI.<br>
+      You become the <em style="font-style:normal;color:var(--color-accent)">creator</em> of your own AI.
+    </p>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- PROACTIVE AI -->
+  <section style="text-align: center;">
+    <span class="section-label">03. AI Interface</span>
+    <h2 class="section-title">AI that speaks up<br>when it matters</h2>
+    <p class="section-subtitle" style="margin:0 auto;">
+      Newnal AIOS replaces the User Interface with an <strong>AI Interface</strong>. It stays quiet — until your AI has something meaningful to say.
+    </p>
+
+    <div class="suggestion-cards">
+      <div class="suggestion-card">
+        <h4>Style Match</h4>
+        <p>Glasses that match your personal style, found and compared automatically.</p>
+      </div>
+      <div class="suggestion-card">
+        <h4>Smart Shopping</h4>
+        <p>Those running shoes you've been eyeing — prices compared across stores.</p>
+      </div>
+      <div class="suggestion-card">
+        <h4>Thoughtful Reminders</h4>
+        <p>Your parents' anniversary is coming up. Here's a draft letter.</p>
+      </div>
+      <div class="suggestion-card">
+        <h4>Money Alerts</h4>
+        <p>You forgot to send that payment. A gentle nudge when you need it.</p>
+      </div>
+      <div class="suggestion-card">
+        <h4>Mood Music</h4>
+        <p>A playlist matched to how you're feeling today.</p>
+      </div>
+    </div>
+
+    <div class="decision-note">
+      <p>AI suggests first, but <strong>never decides for you.</strong><br>The final choice is always yours.</p>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- AGENT PLACE / REVERSE LOGIN -->
+  <section>
+    <span class="section-label">04. Agent Place</span>
+    <h2 class="section-title">Services connect to you —<br>not the other way around</h2>
+    <div class="reverse-grid">
+      <div>
+        <p class="section-subtitle" style="margin-bottom:2.5rem;">
+          No more downloading apps, creating passwords, and registering cards. Newnal flips the entire model.
+        </p>
+        <h3 style="font-size:1.4rem;font-weight:700;margin-bottom:2rem;color:var(--color-accent);">Reverse Login</h3>
+        <ul class="step-list">
+          <li>
+            <div class="step-number">1</div>
+            <div>
+              <h4>Service requests access</h4>
+              <p>Instead of you logging in, the service asks your AI for permission.</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-number">2</div>
+            <div>
+              <h4>You approve</h4>
+              <p>Data connects only when you say so.</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-number">3</div>
+            <div>
+              <h4>Transparent records</h4>
+              <p>See every access, every time, with full audit trail.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:24px;padding:3rem;text-align:center;">
+        <h3 style="margin-bottom:1rem;">Agent Place</h3>
+        <p style="color:var(--color-muted);">Specialized AI agents work for you, under your permission, in a secure ecosystem we call <strong>Agent Place</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ANDROID COMPAT -->
+  <section>
+    <div class="compat-banner">
+      <span class="section-label">Compatibility</span>
+      <h2 class="section-title">Your favorite apps still work</h2>
+      <p class="section-subtitle" style="margin: 0 auto;">
+        Newnal AIOS runs alongside Android. Use your existing apps when you need them, and switch to AI mode when you want more.
+      </p>
+      <p style="color:var(--color-muted);margin-top:2rem;font-size:1.1rem;">We didn't disconnect — we connected.</p>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ONBOARDING -->
+  <section>
+    <span class="section-label">05. Onboarding</span>
+    <h2 class="section-title">10 minutes to your own AI</h2>
+    <p class="section-subtitle">
+      We discovered something important: people don't want AI that reflects who they are — they want AI that reflects <strong>who they want to be</strong>.
+    </p>
+    <div class="onboarding-grid">
+      <div class="onboard-step">
+        <div class="step-num">1</div>
+        <h3>Set Your Ideal Self</h3>
+        <p>10-minute setup to define your goals, preferences, and aspirations.</p>
+      </div>
+      <div class="onboard-step">
+        <div class="step-num">2</div>
+        <h3>Instant My AI</h3>
+        <p>Your personal AI is generated immediately, ready to assist.</p>
+      </div>
+      <div class="onboard-step">
+        <div class="step-num">3</div>
+        <h3>Grows With You</h3>
+        <p>As you use it, real data refines your AI. It's not just usage — it's co-evolution.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ERA -->
+  <section style="text-align: center;">
+    <span class="section-label">06. The Shift</span>
+    <h2 class="section-title">We're not competing on hardware.<br>We built an OS for the AI age.</h2>
+    <p class="section-subtitle" style="margin:0 auto;">
+      Better cameras. Thinner bodies. Stronger materials. That's not our race. The next leap isn't hardware — it's the operating system.
+    </p>
+    <div class="timeline-items">
+      <div class="timeline-item">
+        <div class="timeline-year">1995</div>
+        <div class="timeline-label">Windows 95</div>
+      </div>
+      <div class="timeline-divider">→</div>
+      <div class="timeline-item">
+        <div class="timeline-year">2007</div>
+        <div class="timeline-label">iOS</div>
+      </div>
+      <div class="timeline-divider">→</div>
+      <div class="timeline-item active">
+        <div class="timeline-year">Now</div>
+        <div class="timeline-label">AI Computing Era</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- COMING SOON -->
+  <section>
+    <span class="section-label">One More Thing</span>
+    <h2 class="section-title">Rethinking the phone number</h2>
+    <div class="coming-soon-card">
+      <span class="coming-tag">Coming Soon</span>
+      <p class="section-subtitle" style="margin:0 auto;text-align:center;">
+        For over 100 years, one phone number has tied together every relationship — and exposed you to spam and ads. Newnal is building a new communication architecture for the AI era.
+      </p>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- FINAL CTA -->
+  <section style="text-align: center; padding: 10rem 2rem;">
+    <h2 class="section-title">
+      A phone where <em style="font-style:normal;color:var(--color-accent)">you</em> are the center.<br>
+      AI that revolves around <em style="font-style:normal;color:var(--color-accent)">you</em>.
+    </h2>
+    <p class="section-subtitle" style="margin: 0 auto 3rem;">
+      Not AI at the center of the world — but you at the center of AI. Newnal begins now.
+    </p>
+    <div style="font-weight: 800; font-size: 2rem; letter-spacing: -0.02em;">NEWNAL AIOS PHONE</div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="logo">NEWNAL</div>
+    <p>&copy; 2026 Newnal. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
